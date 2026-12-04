@@ -19,7 +19,7 @@
   --raisin-black_a6: hsla(216, 14%, 14%, 0.06);
   --gunmetal: hsla(214, 15%, 21%, 1);
   --charcoal: hsla(219, 22%, 26%, 1);
-  
+
   /* Typography */
   --ff-manrope: 'Manrope', sans-serif;
   --fs-1: calc(2.7rem + 1.38vw);
@@ -31,20 +31,20 @@
   --fs-7: 1.5rem;
   --fs-8: 1.4rem;
   --fw-700: 700;
-  
+
   /* Spacing */
   --section-padding: 90px;
-  
+
   /* Shadow */
   --shadow-1: 0 0 20px hsla(216, 14%, 14%, 0.05);
   --shadow-2: 0 4px 28px hsla(216, 14%, 14%, 0.07);
-  
+
   /* Border Radius */
   --radius-circle: 50%;
   --radius-pill: 100px;
   --radius-8: 8px;
   --radius-6: 6px;
-  
+
   /* Transitions */
   --transition-1: 0.25s ease;
   --transition-2: 0.5s ease;
@@ -90,36 +90,36 @@
 
 html {
   font-family: var(--ff-manrope);
-  font-size: 10px;
+  font-size: 16px;
   scroll-behavior: smooth;
 }
 
 /* Increase base font size for better desktop readability */
 body {
-  font-size: 1.8rem;
+  font-size: 1rem;
   @apply bg-background text-foreground antialiased;
 }
 
 /* Increase font sizes for desktop viewing */
 @media (min-width: 1024px) {
   body {
-    font-size: 2rem;
+    font-size: 1rem;
   }
-  
+
   h1 {
     font-size: calc(var(--fs-1) * 1.2);
   }
-  
+
   h2 {
     font-size: calc(var(--fs-2) * 1.15);
   }
-  
+
   h3 {
     font-size: calc(var(--fs-3) * 1.1);
   }
-  
+
   p {
-    font-size: 2rem;
+    font-size: 1rem;
   }
 }
 
@@ -145,7 +145,7 @@ h4 {
 }
 
 p {
-  font-size: 1.8rem;
+  font-size: 1rem;
   line-height: 1.6;
 }
 
@@ -257,7 +257,7 @@ p {
   --destructive-foreground: 210 20% 98%;
   --ring: 220 70% 50%;
   --radius: 0.5rem;
-  
+
   /* Custom gradient presets */
   --gradient-blue-purple: linear-gradient(135deg, hsl(220, 70%, 50%), hsl(265, 70%, 60%));
   --gradient-cyan-blue: linear-gradient(135deg, hsl(190, 90%, 50%), hsl(220, 70%, 50%));
@@ -293,3 +293,5 @@ p {
   }
 }
 
+
+.archive-note{position:relative;z-index:40;margin-top:90px;padding:12px 20px;background:#ecebff;color:#292253;text-align:center;font:14px/1.6 system-ui}.archive-note a{margin-left:14px;text-decoration:underline}section[id]{scroll-margin-top:100px}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

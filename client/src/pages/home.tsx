@@ -30,13 +30,13 @@ const Home = () => {
             top: offsetPosition,
             behavior: "smooth",
           });
-          
+
           setActiveSection(id);
         }
       }, 100);
     }
   }, [location]);
-  
+
   // Intersection Observer for scroll animations and active section detection
   useEffect(() => {
     // Setup intersection observer for animations
@@ -45,7 +45,7 @@ const Home = () => {
       rootMargin: '0px',
       threshold: 0.1
     };
-    
+
     const handleAnimationIntersect: IntersectionObserverCallback = (entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -54,22 +54,22 @@ const Home = () => {
         }
       });
     };
-    
+
     const animationObserver = new IntersectionObserver(handleAnimationIntersect, animationObserverOptions);
-    
+
     // Target all animation elements
     document.querySelectorAll('[data-animate]').forEach(el => {
       el.classList.remove('animate-fadeInUp');
       animationObserver.observe(el);
     });
-    
+
     // Setup intersection observer for section detection
     const sectionObserverOptions = {
       root: null,
       rootMargin: '-80px 0px -20% 0px',
       threshold: 0.1
     };
-    
+
     const handleSectionIntersect: IntersectionObserverCallback = (entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting && entry.target.id) {
@@ -77,9 +77,9 @@ const Home = () => {
         }
       });
     };
-    
+
     const sectionObserver = new IntersectionObserver(handleSectionIntersect, sectionObserverOptions);
-    
+
     // Observe all sections
     const sections = ['hero', 'about', 'projects', 'skills', 'experience', 'contact'];
     sections.forEach(section => {
@@ -88,7 +88,7 @@ const Home = () => {
         sectionObserver.observe(element);
       }
     });
-    
+
     return () => {
       animationObserver.disconnect();
       sectionObserver.disconnect();
@@ -96,14 +96,15 @@ const Home = () => {
   }, []);
 
   return (
-    <div className="bg-dark-300 text-gray-200 font-sans relative min-h-screen">
+    <div className="bg-background text-foreground font-sans relative min-h-screen">
       {/* Background particles */}
       <div className="fixed inset-0 z-0">
         <ParticleBackground />
       </div>
-      
+
       <div className="relative z-10">
         <Header activeSection={activeSection} />
+        <aside className="archive-note">Portfolio 03 · Earlier design <a href="https://antagonist01.github.io/shivam-dwivedi-portfolio/">View my current portfolio ↗</a></aside>
         <main>
           <HeroSection />
           <AboutSection />

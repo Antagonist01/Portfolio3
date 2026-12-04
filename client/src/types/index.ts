@@ -11,12 +11,12 @@ export interface Project {
   image: string;
   technologies: Technology[];
   demoUrl: string;
-  codeUrl: string;
+  codeUrl?: string;
 }
 
 export interface TechnicalSkill {
   name: string;
-  percentage: number;
+  percentage?: number;
 }
 
 export interface ProfessionalSkill {

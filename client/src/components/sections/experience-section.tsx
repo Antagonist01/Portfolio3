@@ -16,49 +16,42 @@ interface ExperienceItem {
 
 const experiences: ExperienceItem[] = [
   {
-    id: 1,
-    company: "Tech Innovations, Inc.",
-    position: "Senior Frontend Developer",
-    duration: "Jan 2022 - Present",
-    location: "Bangalore, India",
-    description: [
-      "Lead the development of the company's flagship web application using React and TypeScript",
-      "Implemented modern CI/CD pipelines reducing deployment time by 40%",
-      "Mentored junior developers and conducted code reviews",
-      "Optimized application performance, improving load times by 30%"
+    "id": 1,
+    "company": "Gamerun.ai",
+    "position": "Automation & Integration Engineer",
+    "duration": "Jul 2026 – Present",
+    "location": "",
+    "description": [
+      "Validate workflows and identify defects before release",
+      "Apply automation and AI-assisted workflows to manual operations",
+      "Turn operational metrics into useful reports"
     ],
-    technologies: ["React", "TypeScript", "Next.js", "TailwindCSS", "GraphQL"],
-    isCurrent: true
+    "technologies": [
+      "UAT",
+      "Automation",
+      "Data validation"
+    ],
+    "isCurrent": true
   },
   {
-    id: 2,
-    company: "Digital Solutions Co.",
-    position: "Frontend Developer",
-    duration: "Jul 2020 - Dec 2021",
-    location: "Bangalore, India",
-    description: [
-      "Developed responsive user interfaces for multiple client projects",
-      "Collaborated with UX designers to implement pixel-perfect designs",
-      "Contributed to the company's component library",
-      "Participated in daily stand-ups and sprint planning"
+    "id": 2,
+    "company": "RMX JOSS",
+    "position": "Associate Programmer",
+    "duration": "Jul 2024 – Jul 2026",
+    "location": "",
+    "description": [
+      "Modernised a legacy GateMR application in Python",
+      "Built carbon-emissions workflows using Python, Tkinter and MS SQL",
+      "Connected Google Sheets to Power BI for weekly reporting",
+      "Supported SAP Business One queries"
     ],
-    technologies: ["React", "JavaScript", "Redux", "SCSS", "Figma"],
-    isCurrent: false
-  },
-  {
-    id: 3,
-    company: "Global Web Services",
-    position: "Junior Web Developer",
-    duration: "Feb 2018 - June 2020",
-    location: "Mumbai, India",
-    description: [
-      "Built and maintained websites for various clients",
-      "Implemented responsive designs and ensured cross-browser compatibility",
-      "Assisted in the migration of legacy PHP applications to modern frameworks",
-      "Worked directly with clients to gather requirements"
+    "technologies": [
+      "Python",
+      "SQL",
+      "Power BI",
+      "SAP Business One"
     ],
-    technologies: ["HTML/CSS", "JavaScript", "jQuery", "PHP", "Bootstrap"],
-    isCurrent: false
+    "isCurrent": false
   }
 ];
 
@@ -80,12 +73,12 @@ const ExperienceSection: React.FC = () => {
         <div className="relative">
           {/* Timeline line */}
           <div className="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 h-full w-0.5 bg-gradient-to-b from-primary-300 via-secondary-400 to-primary-300"></div>
-          
+
           {/* Experience Items */}
           <div className="space-y-12">
             {experiences.map((experience, index) => (
-              <div 
-                key={experience.id} 
+              <div
+                key={experience.id}
                 className={cn(
                   "relative flex flex-col md:flex-row items-start gap-6 md:gap-10 animate-fadeInUp",
                   index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
@@ -96,12 +89,12 @@ const ExperienceSection: React.FC = () => {
                 <div className="absolute left-0 md:left-1/2 transform -translate-x-1/2 mt-10 w-5 h-5 rounded-full border-4 border-white dark:border-gray-800 z-10">
                   <div className={cn(
                     "w-full h-full rounded-full",
-                    experience.isCurrent 
-                      ? "bg-gradient-to-r from-primary-500 to-secondary-500 animate-pulse" 
+                    experience.isCurrent
+                      ? "bg-gradient-to-r from-primary-500 to-secondary-500 animate-pulse"
                       : "bg-gray-300 dark:bg-gray-600"
                   )}></div>
                 </div>
-                
+
                 {/* Content */}
                 <div className={cn(
                   "ml-10 md:ml-0 md:w-1/2 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105",
@@ -114,7 +107,7 @@ const ExperienceSection: React.FC = () => {
                       CURRENT
                     </div>
                   )}
-                  
+
                   {/* Company & Position */}
                   <div className="flex flex-col mb-4">
                     <h3 className="text-xl font-bold text-gray-900 dark:text-white">
@@ -125,19 +118,19 @@ const ExperienceSection: React.FC = () => {
                       <span>{experience.company}</span>
                     </div>
                   </div>
-                  
+
                   {/* Duration & Location */}
                   <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-4 text-sm text-gray-600 dark:text-gray-400">
                     <div className="flex items-center">
                       <Calendar className="w-4 h-4 mr-2" />
                       <span>{experience.duration}</span>
                     </div>
-                    <div className="flex items-center">
+                    {experience.location && <div className="flex items-center">
                       <MapPin className="w-4 h-4 mr-2" />
                       <span>{experience.location}</span>
-                    </div>
+                    </div>}
                   </div>
-                  
+
                   {/* Description */}
                   <div className="mb-4">
                     <ul className="space-y-2">
@@ -149,7 +142,7 @@ const ExperienceSection: React.FC = () => {
                       ))}
                     </ul>
                   </div>
-                  
+
                   {/* Technologies */}
                   <div>
                     <div className="flex items-center mb-2">
@@ -158,8 +151,8 @@ const ExperienceSection: React.FC = () => {
                     </div>
                     <div className="flex flex-wrap gap-2">
                       {experience.technologies.map((tech, i) => (
-                        <span 
-                          key={i} 
+                        <span
+                          key={i}
                           className="px-3 py-1 text-xs rounded-full bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200"
                         >
                           {tech}

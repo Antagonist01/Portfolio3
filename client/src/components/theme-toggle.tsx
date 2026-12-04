@@ -7,13 +7,15 @@ export function ThemeToggle() {
   // Initialize theme based on system preference or stored preference
   useEffect(() => {
     // Check for stored preference
-    const storedTheme = localStorage.getItem("theme") as "light" | "dark" | null;
-    
+    let storedTheme: "light" | "dark" | null = null;
+    try { const saved = localStorage.getItem("portfolio3.theme"); if (saved === "light" || saved === "dark") storedTheme = saved; } catch { /* Use the system theme. */ }
+
     // If no stored preference, check system preference
     if (!storedTheme) {
       const systemPreference = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       setTheme(systemPreference);
-      localStorage.setItem("theme", systemPreference);
+      storedTheme = systemPreference;
+      try { localStorage.setItem("portfolio3.theme", systemPreference); } catch { /* Theme remains usable. */ }
     } else {
       setTheme(storedTheme);
     }
@@ -25,7 +27,7 @@ export function ThemeToggle() {
   const toggleTheme = () => {
     const newTheme = theme === "light" ? "dark" : "light";
     setTheme(newTheme);
-    localStorage.setItem("theme", newTheme);
+    try { localStorage.setItem("portfolio3.theme", newTheme); } catch { /* Theme remains usable. */ }
     document.documentElement.classList.toggle("dark", newTheme === "dark");
   };
 

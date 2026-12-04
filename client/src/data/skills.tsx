@@ -3,31 +3,29 @@ import { TechnicalSkill, ProfessionalSkill } from "@/types";
 
 export const technicalSkills: TechnicalSkill[] = [
   {
-    name: "JavaScript / TypeScript",
-    percentage: 95,
+    "name": "JavaScript / TypeScript"
   },
   {
-    name: "React / React Native",
-    percentage: 90,
+    "name": "React / Next.js"
   },
   {
-    name: "Node.js / Express",
-    percentage: 85,
+    "name": "Node.js / Express"
   },
   {
-    name: "Data Analysis (Python, R)",
-    percentage: 88,
+    "name": "Python / Pandas"
   },
   {
-    name: "SQL / NoSQL Databases",
-    percentage: 80,
+    "name": "SQL / T-SQL / PostgreSQL"
   },
+  {
+    "name": "Power BI / DAX"
+  }
 ];
 
 export const professionalSkills: ProfessionalSkill[] = [
   {
-    title: "Project Management",
-    description: "Experienced in managing complex projects from conception to delivery.",
+    title: "Workflow Validation",
+    description: "Validate operational workflows and identify defects before release.",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"

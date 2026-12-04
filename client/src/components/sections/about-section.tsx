@@ -33,9 +33,8 @@ const AboutSection = () => {
               Hi there, I'm Shivam.
             </h3>
             <p className="text-gray-300 mb-6 leading-relaxed">
-              I'm a passionate programmer and data analyst with over 5 years of
-              experience in developing web applications and analyzing complex
-              datasets. My journey in technology began with a curiosity about
+              I work across software, operational automation and data reporting,
+              with professional experience since July 2024. My journey in technology began with a curiosity about
               how data can drive decision-making and has evolved into a career
               focused on building efficient, user-centered solutions.
             </p>
@@ -49,29 +48,29 @@ const AboutSection = () => {
             <div className="grid grid-cols-2 gap-4 mb-6">
               <div>
                 <h4 className="text-white font-medium mb-2">Education</h4>
-                <p className="text-gray-400">B.Tech in Computer Science</p>
+                <p className="text-gray-400">Master of Computer Applications · Pursuing</p>
                 <p className="text-gray-500 text-sm">
-                  Indian Institute of Technology
+                  Chandigarh University · 2025 – Present
                 </p>
               </div>
               <div>
                 <h4 className="text-white font-medium mb-2">Experience</h4>
-                <p className="text-gray-400">5+ Years</p>
+                <p className="text-gray-400">Since July 2024</p>
                 <p className="text-gray-500 text-sm">
                   Web Development & Data Analysis
                 </p>
               </div>
               <div>
                 <h4 className="text-white font-medium mb-2">Location</h4>
-                <p className="text-gray-400">Bangalore, India</p>
+                <p className="text-gray-400">Delhi NCR, India</p>
               </div>
               <div>
                 <h4 className="text-white font-medium mb-2">Interests</h4>
-                <p className="text-gray-400">Data Visualization, ML, UI/UX</p>
+                <p className="text-gray-400">Automation, reporting, useful software</p>
               </div>
             </div>
 
-            <Button 
+            <Button
               onClick={() => scrollToElement('contact')}
               className="px-5 py-3 bg-primary-700 hover:bg-primary-800 shadow-lg shadow-primary-800/20 transition-all duration-300"
             >

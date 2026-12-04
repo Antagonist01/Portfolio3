@@ -3,7 +3,7 @@ import SkillProgress from "@/components/ui/skill-progress";
 import AnimatedSkillCard from "@/components/ui/animated-skill-card";
 
 // Icons
-import { 
+import {
   Code, Database, LineChart, BrainCircuit, Leaf, Award,
   Globe, LayoutGrid, Smartphone, Paintbrush, Figma, Github
 } from 'lucide-react';
@@ -33,10 +33,10 @@ const skillCategories = [
   },
   {
     id: "ai",
-    label: "AI Tools",
+    label: "AI-assisted workflows",
     icon: <BrainCircuit className="w-5 h-5" />,
     gradient: "linear-gradient(to right, #8B5CF6, #EC4899)",
-    description: "Experience with artificial intelligence and machine learning frameworks."
+    description: "Using AI tools in operational workflows and personal products."
   },
   {
     id: "sustainability",
@@ -47,68 +47,119 @@ const skillCategories = [
   },
   {
     id: "certifications",
-    label: "Certifications",
+    label: "Courses & learning",
     icon: <Award className="w-5 h-5" />,
     gradient: "linear-gradient(to right, #F59E0B, #EF4444)",
-    description: "Professional certifications and specialized training."
+    description: "Additional courses and a virtual internship from the supplied résumé."
   }
 ];
 
 // Define skill interface
 interface Skill {
   name: string;
-  percentage: number;
+  percentage?: number;
 }
 
 // Define the skills by category with proper typing
 const skillsByCategory: Record<string, Skill[]> = {
-  programming: [
-    { name: "JavaScript", percentage: 95 },
-    { name: "TypeScript", percentage: 90 },
-    { name: "Python", percentage: 85 },
-    { name: "Node.js", percentage: 92 },
-    { name: "PostgreSQL", percentage: 88 },
-    { name: "MongoDB", percentage: 85 }
+  "programming": [
+    {
+      "name": "Python"
+    },
+    {
+      "name": "SQL / T-SQL"
+    },
+    {
+      "name": "JavaScript"
+    },
+    {
+      "name": "TypeScript"
+    },
+    {
+      "name": "PostgreSQL"
+    },
+    {
+      "name": "MS SQL Server"
+    }
   ],
-  frontend: [
-    { name: "React", percentage: 95 },
-    { name: "Next.js", percentage: 90 },
-    { name: "HTML5/CSS3", percentage: 92 },
-    { name: "TailwindCSS", percentage: 95 },
-    { name: "Responsive Design", percentage: 94 },
-    { name: "UI/UX Principles", percentage: 88 }
+  "frontend": [
+    {
+      "name": "React"
+    },
+    {
+      "name": "Next.js"
+    },
+    {
+      "name": "HTML / CSS"
+    },
+    {
+      "name": "Tailwind CSS"
+    },
+    {
+      "name": "Responsive interfaces"
+    }
   ],
-  data: [
-    { name: "Data Visualization", percentage: 85 },
-    { name: "SQL Analysis", percentage: 90 },
-    { name: "Pandas", percentage: 82 },
-    { name: "Data Cleaning", percentage: 88 },
-    { name: "Tableau", percentage: 78 },
-    { name: "Excel Advanced", percentage: 85 }
+  "data": [
+    {
+      "name": "Power BI / DAX"
+    },
+    {
+      "name": "SQL analysis"
+    },
+    {
+      "name": "Pandas"
+    },
+    {
+      "name": "ETL workflows"
+    },
+    {
+      "name": "Data validation"
+    },
+    {
+      "name": "Advanced Excel"
+    }
   ],
-  ai: [
-    { name: "Machine Learning", percentage: 80 },
-    { name: "Natural Language Processing", percentage: 75 },
-    { name: "TensorFlow", percentage: 70 },
-    { name: "PyTorch", percentage: 65 },
-    { name: "OpenAI APIs", percentage: 85 },
-    { name: "AI Ethics", percentage: 80 }
+  "ai": [
+    {
+      "name": "AI-assisted workflows"
+    },
+    {
+      "name": "Prompt engineering"
+    },
+    {
+      "name": "API integration"
+    },
+    {
+      "name": "Reviewable AI drafts"
+    }
   ],
-  sustainability: [
-    { name: "Carbon Footprint Analysis", percentage: 85 },
-    { name: "Sustainable Web Design", percentage: 88 },
-    { name: "Energy Efficiency", percentage: 80 },
-    { name: "Green Hosting", percentage: 75 },
-    { name: "Circular Economy", percentage: 78 },
-    { name: "ESG Reporting", percentage: 70 }
+  "sustainability": [
+    {
+      "name": "GHG accounting"
+    },
+    {
+      "name": "Scope 1, 2 and 3"
+    },
+    {
+      "name": "ESG reporting"
+    },
+    {
+      "name": "Supporting-document workflows"
+    }
   ],
-  certifications: [
-    { name: "AWS Certified Developer", percentage: 95 },
-    { name: "Google Cloud Professional", percentage: 90 },
-    { name: "Microsoft Azure Fundamentals", percentage: 92 },
-    { name: "Certified ScrumMaster", percentage: 98 },
-    { name: "Sustainability Leadership", percentage: 85 },
-    { name: "ISO 14001 Internal Auditor", percentage: 80 }
+  "certifications": [
+    {
+      "name": "Microsoft Excel — Udemy"
+    },
+    {
+      "name": "Power BI Masterclass — Udemy"
+    },
+    {
+      "name": "PostgreSQL Bootcamp — Udemy"
+    },
+    {
+      "name": "Web development virtual internship — Bharat Intern"
+    }
   ]
 };
 
@@ -127,20 +178,20 @@ const professionalSkills = [
     gradient: "linear-gradient(135deg, #EC4899, #8B5CF6)"
   },
   {
-    title: "Mobile Development",
-    description: "Building cross-platform mobile applications with React Native for iOS and Android devices.",
+    title: "Desktop Tools",
+    description: "Building Python desktop workflows and an Android wrapper for a personal web app.",
     icon: <Smartphone className="w-6 h-6" />,
     gradient: "linear-gradient(135deg, #10B981, #3B82F6)"
   },
   {
-    title: "Figma Design",
-    description: "Creating wireframes, prototypes and design systems using Figma's collaborative interface.",
+    title: "Reporting Workflows",
+    description: "Connecting business data to Power BI and operational reports.",
     icon: <Figma className="w-6 h-6" />,
     gradient: "linear-gradient(135deg, #F87171, #F59E0B)"
   },
   {
     title: "Version Control",
-    description: "Expert in Git workflows, continuous integration and deployment for team collaboration.",
+    description: "Using branches, review and release checks to maintain personal projects.",
     icon: <Github className="w-6 h-6" />,
     gradient: "linear-gradient(135deg, #4B5563, #1F2937)"
   },
@@ -154,7 +205,7 @@ const professionalSkills = [
 
 const SkillsSection: React.FC = () => {
   const [activeTab, setActiveTab] = useState(skillCategories[0].id);
-  
+
   return (
     <section id="skills" className="py-[var(--section-padding)] bg-[var(--cultured)] dark:bg-[var(--raisin-black)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -173,7 +224,7 @@ const SkillsSection: React.FC = () => {
           <h3 className="text-2xl md:text-3xl font-bold mb-16 pt-10 text-center text-[var(--raisin-black)] dark:text-[var(--white)]">
             <span className="text-[var(--cinnamon-satin)] lg:border-b-2 lg:border-[var(--cinnamon-satin)]/50 pb-1 font-bold">Technical</span> <span className="text-[var(--raisin-black)] dark:text-[var(--white)]">Skills</span>
           </h3>
-          
+
           <div className="w-full">
             <div className="flex justify-center mb-12 py-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 p-2 w-full max-w-5xl bg-[var(--cultured)] dark:bg-[var(--gunmetal)] rounded-[var(--radius-8)] shadow-[var(--shadow-1)]">
@@ -182,8 +233,8 @@ const SkillsSection: React.FC = () => {
                     key={category.id}
                     onClick={() => setActiveTab(category.id)}
                     className={`relative group px-4 py-3 rounded-[var(--radius-6)] text-base font-medium transition-all ${
-                      activeTab === category.id 
-                        ? "bg-[var(--cinnamon-satin)] text-[var(--white)] shadow-md" 
+                      activeTab === category.id
+                        ? "bg-[var(--cinnamon-satin)] text-[var(--white)] shadow-md"
                         : "bg-[var(--white)] dark:bg-[var(--charcoal)] text-[var(--gunmetal)] dark:text-[var(--white)] hover:bg-[var(--white)] hover:text-[var(--cinnamon-satin)] dark:hover:bg-[var(--gunmetal)] dark:hover:text-[var(--cinnamon-satin)]"
                     }`}
                   >
@@ -194,14 +245,14 @@ const SkillsSection: React.FC = () => {
                 ))}
               </div>
             </div>
-            
+
             {/* Active category description */}
             <div className="text-center mb-8 max-w-2xl mx-auto">
               <p className="text-[var(--black-coral)] dark:text-[var(--manatee)]">
                 {skillCategories.find(cat => cat.id === activeTab)?.description}
               </p>
             </div>
-            
+
             {/* Skills content for active category */}
             <div className="mt-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -218,13 +269,13 @@ const SkillsSection: React.FC = () => {
             </div>
           </div>
         </div>
-        
+
         {/* Professional Skills */}
         <div className="animate-fadeInUp animate-delay-300">
           <h3 className="text-2xl md:text-3xl font-bold mb-16 pt-10 text-center text-[var(--raisin-black)] dark:text-[var(--white)]">
             <span className="text-[var(--cinnamon-satin)] lg:border-b-2 lg:border-[var(--cinnamon-satin)]/50 pb-1 font-bold">Professional</span> <span className="text-[var(--raisin-black)] dark:text-[var(--white)]">Skills</span>
           </h3>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10 lg:gap-12">
             {professionalSkills.map((skill, index) => (
               <AnimatedSkillCard

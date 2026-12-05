@@ -28,19 +28,6 @@ const data = [
     "codeUrl": "https://github.com/Antagonist01/DigitalDrift_V1.000.0"
   },
   {
-    "id": 3,
-    "title": "CO₂e Entry Interface",
-    "description": "A web-interface prototype for Scope 1, 2 and 3 emissions inputs. An earlier HTML and CSS exploration of data-entry forms, not an account-backed emissions reporting service.",
-    "image": "co2-interface.webp",
-    "technologies": [
-      "HTML",
-      "CSS",
-      "JavaScript"
-    ],
-    "demoUrl": "https://antagonist01.github.io/Prototype-CO2e-Tracker/scope1.html",
-    "codeUrl": "https://github.com/Antagonist01/Prototype-CO2e-Tracker"
-  },
-  {
     "id": 4,
     "title": "Drum Kit",
     "description": "A small JavaScript experiment with playable drum sounds. A browser interaction exercise using illustrated keys and audio playback.",

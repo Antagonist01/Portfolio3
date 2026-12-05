@@ -16,8 +16,8 @@ const data = [
   {
     "id": 2,
     "title": "Digital Drift",
-    "description": "A publishing app with Google and email sign-in, persistent sessions and author-owned posts. An Express application with PostgreSQL-backed identity and ownership checks.",
-    "image": "drift.webp",
+    "description": "A publishing app with Google and email sign-in, persistent sessions and author-owned posts. An Express application with PostgreSQL-backed identity and ownership checks. The preview shows the redesigned sign-in page.",
+    "image": "drift-sign-in.webp",
     "technologies": [
       "Node.js",
       "Express",
